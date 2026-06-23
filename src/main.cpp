@@ -26,6 +26,7 @@ const DemoEntry k_demos[] = {
     {"stack-overflow", "栈缓冲区越界（ASan）", memory_corruption_demos::stack_buffer_overflow},
     {"global-overflow", "全局缓冲区越界（ASan）", memory_corruption_demos::global_buffer_overflow},
     {"memory-leak", "内存泄漏（ASan）", memory_corruption_demos::memory_leak},
+    {"iterator-invalidation", "vector 扩容后迭代器失效（ASan）", memory_corruption_demos::iterator_invalidation_after_reallocation},
     {"data-race", "多线程 data race（TSan）", race_condition_demos::data_race_on_counter},
 };
 

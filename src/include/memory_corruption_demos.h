@@ -27,6 +27,9 @@ void global_buffer_overflow();
 // 内存泄漏（memory leak）
 void memory_leak();
 
+// vector 扩容后指针/引用/迭代器失效（iterator invalidation）
+void iterator_invalidation_after_reallocation();
+
 }  // namespace memory_corruption_demos
 
 #endif  // MEMORY_CORRUPTION_DEMOS_H_

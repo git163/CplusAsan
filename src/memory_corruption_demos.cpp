@@ -84,4 +84,28 @@ void memory_leak() {
     (void)p;
 }
 
+void iterator_invalidation_after_reallocation() {
+    std::cout << "[demo] iterator_invalidation_after_reallocation" << std::endl;
+
+    std::vector<int> v = {1, 2, 3};
+
+    // 保存指向第一个元素的指针、引用、迭代器。
+    // 此时 v 的容量很可能等于大小（3），后续 push_back 会触发扩容，
+    // 导致这些句柄全部失效。
+    int* ptr = &v[0];
+    int& ref = v[0];
+    auto it = v.begin();
+
+    // 触发扩容：新分配一块更大的内存，把旧元素搬过去，释放旧内存。
+    for (int i = 0; i < 100; ++i) {
+        v.push_back(i);
+    }
+
+    // 下面的访问都基于已经释放的旧内存，ASan 会捕获到 heap-use-after-free。
+    // 注意：这种代码在普通构建下可能“碰巧”还能读到旧值，属于未定义行为。
+    std::cout << "dangling pointer: " << *ptr << std::endl;
+    std::cout << "dangling reference: " << ref << std::endl;
+    std::cout << "dangling iterator: " << *it << std::endl;
+}
+
 }  // namespace memory_corruption_demos

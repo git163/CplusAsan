@@ -23,6 +23,7 @@ ASAN_DEMOS=(
     stack-overflow
     global-overflow
     memory-leak
+    iterator-invalidation
 )
 
 TSAN_DEMOS=(
